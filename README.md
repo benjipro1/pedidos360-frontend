@@ -126,6 +126,18 @@ devuelve el BFF y los muestra en un banner:
 - **401** — sesión ausente o inválida. Ofrece reiniciar el login.
 - **403** — autenticado pero sin permisos. Redirige a `/sin-permiso`.
 
+## Pruebas
+
+```bash
+npm run build                # compilacion de produccion sin errores
+npx ng test --watch=false    # 7 pruebas unitarias (Vitest)
+```
+
+Cubren la logica que no depende de Entra ID: el carrito (cantidades, total y
+tope de stock), `roleGuard` (permite con el rol y redirige a `/sin-permiso` sin
+el) y `ProductoService` (URL y verbo HTTP de cada llamada). El login real con
+MSAL se prueba de punta a punta contra el tenant.
+
 ## Problemas conocidos
 
 ### Estoy logueado, pero todo responde 401
